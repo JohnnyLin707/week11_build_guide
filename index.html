@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week11 构建指南 · 从 starter 到 week11_demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="0">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">CSIS 3280 · WEEK 11 · BUILD GUIDE</span>
+        <h1>老师是怎样做出 week11_demo 的？</h1>
+        <p>按命令、文件移动与手写代码拆解，共 8 个步骤</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">本目录不复述讲义，而是还原<strong>制作过程</strong>：老师先运行 Laravel 创建命令，把 <code>starter_1</code> 的内容复制进项目；随后配置数据库、生成并编辑迁移、导入 SQL；再用 artisan 生成模型与控制器，并把 <code>starter_2</code> 的文件覆盖进去；最后手写路由，运行验证，得到 <code>week11_demo</code> 成品文件夹。</p>
+
+        <div class="legend">
+          <span><b class="badge copy1">复制 starter_1</b> 直接拷入的基础骨架</span>
+          <span><b class="badge copy2">复制 starter_2</b> 覆盖进去的商品页代码与图片</span>
+          <span><b class="badge cmd">老师输入命令</b> artisan / MySQL 命令</span>
+          <span><b class="badge code">老师手写代码</b> .env、迁移、路由</span>
+          <span><b class="badge gen">运行生成</b> serve 后产生的缓存与日志</span>
+        </div>
+
+        <div class="callout info"><strong>范围说明</strong>这里说的 <code>week11_demo</code> 是工作区里 <code>week11_demo.zip</code> 解压后的成品，它只包含<strong>前台商品展示</strong>（Home / About / Products / Product Detail）。PDF 后半部分的 Admin CRUD 是后续扩展，不在这个 zip 里，因此本指南到第 8 步结束。</div>
+
+        <h2>成品文件到底从哪来？</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>成品内容</th><th>来源</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>Laravel 骨架、config、bootstrap、tests、composer 文件</td><td><span class="badge cmd">创建命令</span></td><td><code>composer create-project</code> 生成，starter_1 又覆盖了一部分</td></tr>
+              <tr><td>Home / About 页面、footer、初始 app 布局、home CSS、3 张初始图片</td><td><span class="badge copy1">复制 starter_1</span></td><td>整个 starter_1 文件夹内容复制进 <code>onlineStore/</code></td></tr>
+              <tr><td><code>online_store.sql</code></td><td><span class="badge copy1">复制 starter_1</span></td><td>第 4 步用 <code>SOURCE</code> 执行</td></tr>
+              <tr><td><code>.env</code> 的 DB 配置</td><td><span class="badge code">老师手写</span></td><td>成品中确认是 MySQL / root / 空密码</td></tr>
+              <tr><td><code>*_create_products_table.php</code></td><td><span class="badge cmd">生成命令</span> + <span class="badge code">手写</span></td><td>artisan 生成空迁移，老师填 <code>up()</code> / <code>down()</code></td></tr>
+              <tr><td><code>Product.php</code>、<code>ProductController.php</code>、商品视图、app 布局、8 张商品图</td><td><span class="badge copy2">复制 starter_2</span></td><td>已核对：与 starter_2 中对应文件<strong>逐字节一致</strong></td></tr>
+              <tr><td><code>routes/web.php</code> 的 products 两条路由</td><td><span class="badge code">老师手写</span></td><td>starter_2 不含路由，必须手工补上</td></tr>
+              <tr><td><code>storage/framework/views/*.php</code>、<code>storage/logs/laravel.log</code></td><td><span class="badge gen">运行生成</span></td><td>访问页面后 Laravel 自动产生，不是手工复制</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>8 个步骤</h2>
+        <div class="grid cols-2">
+          <a class="card step-card" href="step-01.html"><span class="no">1</span><h3>创建项目并放入 starter_1</h3><p>composer 命令 + 复制基础骨架，先看到 Home / About。</p></a>
+          <a class="card step-card" href="step-02.html"><span class="no">2</span><h3>配置 .env 与创建数据库</h3><p>把默认 SQLite 改成 MySQL，并建立 <code>online_store</code> 库。</p></a>
+          <a class="card step-card" href="step-03.html"><span class="no">3</span><h3>生成并编写 products 迁移</h3><p>artisan 生成文件，老师手填字段，再执行 migrate。</p></a>
+          <a class="card step-card" href="step-04.html"><span class="no">4</span><h3>用 SQL 导入初始数据</h3><p>用 SOURCE 执行 starter_1 的 sql，注意不要加分号。</p></a>
+          <a class="card step-card" href="step-05.html"><span class="no">5</span><h3>生成模型/控制器并覆盖 starter_2</h3><p>先 make:model / make:controller，再覆盖为 starter_2 版本。</p></a>
+          <a class="card step-card" href="step-06.html"><span class="no">6</span><h3>手写路由把页面接起来</h3><p>补两条 GET 路由与导航链接，这是关键的“胶水代码”。</p></a>
+          <a class="card step-card" href="step-07.html"><span class="no">7</span><h3>运行验证与成品目录</h3><p>artisan serve、访问四个 URL，识别运行时生成文件。</p></a>
+          <a class="card step-card" href="step-08.html"><span class="no">8</span><h3>来源总复盘与命令清单</h3><p>一页看懂全部命令、文件去向与常见错误。</p></a>
+        </div>
+
+        <div class="flow">
+          <div class="flow-node">composer 创建<small>命令</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">starter_1<small>复制</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">数据库 + 迁移<small>命令 + 手写</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">starter_2<small>复制覆盖</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">手写路由<small>代码</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">week11_demo<small>成品</small></div>
+        </div>
+      </div>
+      <div class="foot"><span class="mini">Week11 构建指南 · 总览</span><a href="step-01.html">开始第 1 步 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>
