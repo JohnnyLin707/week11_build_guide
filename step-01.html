@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 1 步 · 创建项目并放入 starter_1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="1">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 01 / 08</span>
+        <h1>创建项目并放入 starter_1</h1>
+        <p>先有 Laravel 骨架，再把老师准备好的基础页面复制进去</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">讲义说“创建新项目见上一页”，这里用等价的 Composer 命令还原。创建完成后，解压 <code>starter_1.zip</code>，把它里面的内容<strong>合并复制</strong>到新项目根目录。</p>
+
+        <h2>1. 老师输入的命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端 · 创建 Laravel 项目</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="cm"># 等价还原课件“创建新项目”步骤</span>
+composer create-project laravel/laravel onlineStore
+cd onlineStore</code></pre>
+        </div>
+        <div class="callout info"><strong>说明</strong>如果老师的机器装了 Laravel Installer，也可以用 <code>laravel new onlineStore</code>。成品 <code>composer.json</code> 与 Laravel 11 骨架一致，所以上面两种入口结果相同。</div>
+
+        <h2>2. 复制 starter_1（文件移动）</h2>
+        <p><span class="badge copy1">复制 starter_1</span> 把 <code>starter_1.zip</code> 解压后，选中里面的<strong>全部内容</strong>（不是再套一层 starter_1 文件夹），复制到 <code>onlineStore/</code>，遇到同名文件选择覆盖。</p>
+
+        <div class="tree"><b>starter_1/</b>  → 复制到 →  <b>onlineStore/</b>
+├── app/Http/Controllers/HomeController.php
+├── config/*.php
+├── database/migrations/0001_01_01_000000_create_users_table.php
+├── database/migrations/0001_01_01_000001_create_cache_table.php
+├── database/migrations/0001_01_01_000002_create_jobs_table.php
+├── <u>online_store.sql</u>                 <span class="cm">← 第 4 步要执行的种子数据</span>
+├── public/css/app.css
+├── public/img/game.png, safe.png, submarine.png
+├── resources/views/home/index.blade.php
+├── resources/views/home/about.blade.php
+├── resources/views/layouts/app.blade.php
+├── resources/views/layouts/footer.blade.php
+├── routes/web.php
+└── … Laravel 基础文件</div>
+
+        <h2>3. 复制后立刻能看到的页面</h2>
+        <p>此时 <code>routes/web.php</code> 只有两条 home 路由（来自 starter_1）：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>routes/web.php · starter_1 原始内容</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="kw">&lt;?php</span>
+<span class="kw">use</span> Illuminate\Support\Facades\Route;
+
+<span class="cm">// home</span>
+Route::<span class="fn">get</span>(<span class="str">'/'</span>, <span class="str">'App\Http\Controllers\HomeController@index'</span>)-&gt;<span class="fn">name</span>(<span class="str">'home.index'</span>);
+Route::<span class="fn">get</span>(<span class="str">'/about'</span>, <span class="str">'App\Http\Controllers\HomeController@about'</span>)-&gt;<span class="fn">name</span>(<span class="str">'home.about'</span>);</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-label"><span>终端 · 先启动看一眼</span><button class="copy-btn">复制</button></div>
+          <pre><code>php artisan serve</code></pre>
+        </div>
+        <p>访问 <code>http://localhost:8000/</code> 与 <code>/about</code>，应看到 Home 与 About 页面。这一步确认复制没错，再往下做数据库。</p>
+
+        <div class="callout tip"><strong>对应成品</strong><code>week11_demo</code> 里仍然保留着 HomeController、home 视图、footer 和 game/safe/submarine 三张图，说明 starter_1 的内容一直没被删掉，后续只是追加和覆盖。</div>
+      </div>
+      <div class="foot"><a href="index.html">← 返回总览</a><span class="mini">Step 1 / 8</span><a href="step-02.html">下一步：配置数据库 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

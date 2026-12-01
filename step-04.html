@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 4 步 · 用 SQL 导入初始数据</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="4">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 04 / 08</span>
+        <h1>用 SQL 导入初始数据</h1>
+        <p>执行第 1 步复制进来的 online_store.sql</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">表建好后是空的。老师没有写 seeder，而是直接执行 <code>starter_1/online_store.sql</code>——这个文件在第 1 步随 starter_1 一起复制进了项目根目录。</p>
+
+        <h2>1. 老师输入的导入命令</h2>
+        <p><span class="badge cmd">老师输入命令</span> 在 MariaDB / MySQL 控制台执行：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>MariaDB 控制台</span><button class="copy-btn">复制</button></div>
+          <pre><code>SOURCE d:\temp\F2026\CSIS3280\starter\online_store.sql</code></pre>
+        </div>
+        <div class="callout danger"><strong>课件原话</strong>DO NOT put semicolon at the end of the statement! SQL 文件里的每条 INSERT 结尾不要写分号；外层 SOURCE 命令已经负责结束语句。</div>
+
+        <h2>2. 被执行的 SQL 内容</h2>
+        <p><span class="badge copy1">复制 starter_1</span> 文件来自 <code>starter_1/online_store.sql</code>，成品中也保留了它：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>online_store.sql</span><button class="copy-btn">复制</button></div>
+          <pre><code>USE online_store
+INSERT INTO products (id, name, description, image, price, created_at, updated_at)
+VALUES (NULL, 'TV', 'Best TV', 'game.png', '1000', '2021-10-01 00:00:00', '2021-10-01 00:00:00')
+
+INSERT INTO products (id, name, description, image, price, created_at, updated_at)
+VALUES (NULL, 'iPhone', 'Best iPhone', 'safe.png', '999', '2021-10-01 00:00:00', '2021-10-01 00:00:00')
+
+INSERT INTO products (id, name, description, image, price, created_at, updated_at)
+VALUES (NULL, 'Chromecast', 'Best Chromecast', 'submarine.png', '30', '2021-10-01 00:00:00', '2021-10-01 00:00:00')
+
+INSERT INTO products (id, name, description, image, price, created_at, updated_at)
+VALUES (NULL, 'Glasses', 'Best Glasses', 'game.png', '100', '2021-10-01 00:00:00', '2021-10-01 00:00:00')</code></pre>
+        </div>
+        <p>注意 <code>id</code> 位置写的是 <code>NULL</code>，由第 3 步 <code>$table-&gt;id()</code> 的自增主键自动生成。</p>
+
+        <h2>3. 验证结果</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>MariaDB 控制台</span><button class="copy-btn">复制</button></div>
+          <pre><code>SELECT id, name, image, price FROM products;</code></pre>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>id</th><th>name</th><th>image</th><th>price</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>TV</td><td>game.png</td><td>1000</td></tr>
+              <tr><td>2</td><td>iPhone</td><td>safe.png</td><td>999</td></tr>
+              <tr><td>3</td><td>Chromecast</td><td>submarine.png</td><td>30</td></tr>
+              <tr><td>4</td><td>Glasses</td><td>game.png</td><td>100</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info"><strong>对应成品</strong>这四条记录里的 image 字段指向 <code>game.png</code> / <code>safe.png</code> / <code>submarine.png</code>，正是第 1 步从 starter_1 复制过来的三张图。第 5 步 starter_2 又会追加 8 张新图，所以成品 <code>public/img/</code> 里两种图并存。</div>
+      </div>
+      <div class="foot"><a href="step-03.html">← 上一步</a><span class="mini">Step 4 / 8</span><a href="step-05.html">下一步：覆盖 starter_2 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

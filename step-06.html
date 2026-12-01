@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 6 步 · 手写路由把页面接起来</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="6">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 06 / 08</span>
+        <h1>手写路由把页面接起来</h1>
+        <p>starter_2 没有 routes/web.php，这一步是老师真正手补的“胶水”</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">复制完 starter_2 后，模型、控制器和视图都有了，但浏览器访问 <code>/products</code> 仍然 404——因为 <code>routes/web.php</code> 还是第 1 步 starter_1 的版本，只有 home 和 about。老师在这里手写了两条商品路由。</p>
+
+        <h2>1. 老师手写的最终 routes/web.php</h2>
+        <p><span class="badge code">老师手写</span> 成品 <code>week11_demo/routes/web.php</code> 实际内容：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>routes/web.php · 最终版</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="kw">&lt;?php</span>
+
+<span class="kw">use</span> Illuminate\Support\Facades\Route;
+
+<span class="cm">/*
+Route::get('/', function () {
+    return view('welcome');
+});
+*/</span>
+
+<span class="cm">// home</span>
+Route::<span class="fn">get</span>(<span class="str">'/'</span>, <span class="str">'App\Http\Controllers\HomeController@index'</span>)-&gt;<span class="fn">name</span>(<span class="str">'home.index'</span>);
+Route::<span class="fn">get</span>(<span class="str">'/about'</span>, <span class="str">'App\Http\Controllers\HomeController@about'</span>)-&gt;<span class="fn">name</span>(<span class="str">'home.about'</span>);
+
+<span class="cm">// products</span>
+Route::<span class="fn">get</span>(<span class="str">'/products'</span>,<span class="str">'App\Http\Controllers\ProductController@index'</span>)
+    -&gt;<span class="fn">name</span>(<span class="str">'product.index'</span>);
+Route::<span class="fn">get</span>(<span class="str">'/products/{id}'</span>,<span class="str">'App\Http\Controllers\ProductController@show'</span>)
+    -&gt;<span class="fn">name</span>(<span class="str">'product.show'</span>);</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路由</th><th>作用</th><th>对应控制器方法</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /products</code></td><td>商品列表</td><td><code>ProductController@index</code></td></tr>
+              <tr><td><code>GET /products/{id}</code></td><td>单个商品详情，<code>{id}</code> 是路由参数</td><td><code>ProductController@show($id)</code></td></tr>
+              <tr><td><code>name('product.index')</code></td><td>给路由命名，模板里用 <code>route('product.index')</code> 生成 URL</td><td>—</td></tr>
+              <tr><td><code>name('product.show')</code></td><td>列表页卡片链接用 <code>route('product.show', ['id' =&gt; 1])</code></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. 导航栏链接（来自 starter_2 的布局）</h2>
+        <p>PDF 第 18 页说“更新导航栏”。实际做法是 starter_2 已经覆盖了 <code>app.blade.php</code>，里面自带 Products 链接；如果手写，则加入这几行：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>resources/views/layouts/app.blade.php · 片段</span><button class="copy-btn">复制</button></div>
+          <pre><code>&lt;div class=<span class="str">"navbar-nav ms-auto"</span>&gt;
+    &lt;a class=<span class="str">"nav-link active"</span> href=<span class="str">"{{ route('home.index') }}"</span>&gt;Home&lt;/a&gt;
+    &lt;a class=<span class="str">"nav-link active"</span> href=<span class="str">"{{ route('home.about') }}"</span>&gt;About&lt;/a&gt;
+    &lt;a class=<span class="str">"nav-link active"</span> href=<span class="str">"{{ route('product.index') }}"</span>&gt;Products&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h2>3. 为什么这一步不能省略</h2>
+        <div class="flow">
+          <div class="flow-node">URL /products<small>浏览器请求</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">Route<small>本页手写</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">Controller<small>starter_2</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">Model<small>starter_2</small></div><div class="flow-arrow">→</div>
+          <div class="flow-node">View<small>starter_2</small></div>
+        </div>
+        <div class="callout warn"><strong>常见错误</strong>如果只复制 starter_2 而不加路由，页面会 404；如果路由写了但没 <code>name()</code>，模板里的 <code>route('product.index')</code> 会报“Route not defined”。</div>
+      </div>
+      <div class="foot"><a href="step-05.html">← 上一步</a><span class="mini">Step 6 / 8</span><a href="step-07.html">下一步：运行验证 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

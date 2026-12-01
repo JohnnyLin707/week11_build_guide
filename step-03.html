@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 3 步 · 生成并编写 products 迁移</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="3">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 03 / 08</span>
+        <h1>生成并编写 products 迁移</h1>
+        <p>命令生成空文件，老师手填字段，再让 Laravel 建表</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">starter_1 已经带了 users / cache / jobs 三个迁移，但没有 products 表。老师用 artisan 生成一个迁移文件，然后打开它编写 <code>up()</code> 与 <code>down()</code>。</p>
+
+        <h2>1. 老师输入的命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端</span><button class="copy-btn">复制</button></div>
+          <pre><code>php artisan make:migration create_products_table</code></pre>
+        </div>
+        <p><span class="badge cmd">老师输入命令</span> 生成的文件在 <code>database/migrations/</code>。成品 <code>week11_demo</code> 里实际文件名是：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>成品中的迁移文件</span><button class="copy-btn">复制</button></div>
+          <pre><code>database/migrations/2026_12_01_005717_create_products_table.php</code></pre>
+        </div>
+        <div class="callout info"><strong>时间戳的意义</strong><code>2026_12_01_005717</code> 是生成时刻。Laravel 用它在 <code>migrations</code> 表里记录“这个文件已经跑过”，决定执行顺序，也决定换机器后要不要重建。</div>
+
+        <h2>2. 老师手写的字段代码</h2>
+        <p><span class="badge code">老师手写</span> 下面是成品迁移文件的实际内容（已核对）：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>*_create_products_table.php</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="kw">&lt;?php</span>
+
+<span class="kw">use</span> Illuminate\Database\Migrations\Migration;
+<span class="kw">use</span> Illuminate\Database\Schema\Blueprint;
+<span class="kw">use</span> Illuminate\Support\Facades\Schema;
+
+<span class="kw">return new class extends</span> Migration
+{
+    <span class="kw">public function</span> <span class="fn">up</span>(): <span class="kw">void</span>
+    {
+        Schema::<span class="fn">create</span>(<span class="str">'products'</span>, <span class="kw">function</span> (Blueprint $table) {
+            $table-&gt;<span class="fn">id</span>();
+            $table-&gt;<span class="fn">string</span>(<span class="str">'name'</span>);
+            $table-&gt;<span class="fn">text</span>(<span class="str">'description'</span>);
+            $table-&gt;<span class="fn">string</span>(<span class="str">'image'</span>);
+            $table-&gt;<span class="fn">integer</span>(<span class="str">'price'</span>);
+            $table-&gt;<span class="fn">timestamps</span>();
+        });
+    }
+
+    <span class="kw">public function</span> <span class="fn">down</span>(): <span class="kw">void</span>
+    {
+        Schema::<span class="fn">dropIfExists</span>(<span class="str">'products'</span>);
+    }
+};</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>代码</th><th>生成结果</th></tr></thead>
+            <tbody>
+              <tr><td><code>$table-&gt;id()</code></td><td>自增主键 <code>id</code></td></tr>
+              <tr><td><code>string('name')</code></td><td><code>varchar(255)</code> 商品名</td></tr>
+              <tr><td><code>text('description')</code></td><td>商品描述</td></tr>
+              <tr><td><code>string('image')</code></td><td>图片文件名</td></tr>
+              <tr><td><code>integer('price')</code></td><td>价格</td></tr>
+              <tr><td><code>timestamps()</code></td><td><code>created_at</code> + <code>updated_at</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 老师执行的建表命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端</span><button class="copy-btn">复制</button></div>
+          <pre><code>php artisan migrate</code></pre>
+        </div>
+        <p>执行后数据库里出现 <code>migrations</code>、<code>users</code>、<code>cache</code>、<code>jobs</code>、<code>products</code> 五张表。可用 <code>DESC products;</code> 检查字段。</p>
+
+        <div class="callout tip"><strong>两条约定</strong>表名用复数 <code>products</code>，因为 Eloquent 默认由 <code>Product</code> 模型找复数表；所有 Laravel 表都要有 <code>timestamps()</code>，否则后续 Eloquent 写时间字段会出错。</div>
+      </div>
+      <div class="foot"><a href="step-02.html">← 上一步</a><span class="mini">Step 3 / 8</span><a href="step-04.html">下一步：导入数据 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

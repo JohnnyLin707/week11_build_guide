@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 5 步 · 生成模型/控制器并覆盖 starter_2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="5">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 05 / 08</span>
+        <h1>生成模型/控制器并覆盖 starter_2</h1>
+        <p>先 artisan 生成空类，再用 starter_2 的成品代码覆盖</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">这一步最能体现“命令 + 文件移动 + 编程”的组合：老师先用 artisan 生成两个 PHP 类文件，然后解压 <code>starter_2.zip</code>，把里面的版本<strong>覆盖</strong>进去。starter_2 本身就包含了老师写好的 getter/setter、控制器逻辑、Blade 模板和商品图片。</p>
+
+        <h2>1. 老师先运行生成命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端</span><button class="copy-btn">复制</button></div>
+          <pre><code>php artisan make:model Product
+php artisan make:controller ProductController</code></pre>
+        </div>
+        <p><span class="badge cmd">老师输入命令</span> 这两条命令只是生成空壳：一个空的 <code>Product</code> 模型类，一个空的 <code>ProductController</code>。真正内容随后被 starter_2 覆盖。</p>
+
+        <h2>2. 老师复制 starter_2 的文件</h2>
+        <p><span class="badge copy2">复制 starter_2</span> 解压后把这些文件复制到 <code>onlineStore/</code> 对应路径，同名覆盖：</p>
+        <div class="tree"><b>starter_2/</b>
+├── <b>app/Http/Controllers/</b>ProductController.php   <span class="cm">← 覆盖刚生成的空控制器</span>
+├── <b>app/Models/</b>Product.php                       <span class="cm">← 覆盖刚生成的空模型</span>
+├── <b>public/img/</b>
+│   ├── chromecast.jpg        glasses.PNG
+│   ├── iphone.png            juice_maker.png
+│   ├── smartphone.PNG        teddy_bear.PNG
+│   ├── train_toy.png         tv_monitor.png
+└── <b>resources/views/</b>
+    ├── <b>layouts/</b>app.blade.php                   <span class="cm">← 覆盖 starter_1 的布局，换成 Bootstrap 5.3.3</span>
+    └── <b>product/</b>index.blade.php, show.blade.php</div>
+
+        <div class="callout tip"><strong>已核对的事实</strong>我把 starter_2 与 week11_demo 中这 5 个代码文件做了 SHA-256 对比：<code>Product.php</code>、<code>ProductController.php</code>、<code>layouts/app.blade.php</code>、<code>product/index.blade.php</code>、<code>product/show.blade.php</code><strong>全部 SAME</strong>。所以成品里的这些代码就是原样复制，没有再改。</div>
+
+        <h2>3. 被复制进来的“老师编程”内容</h2>
+        <div class="grid cols-3">
+          <div class="card"><h3>Model</h3><p>为每个字段写 getter / setter，统一视图调用方式，并注释掉 <code>HasFactory</code>。</p></div>
+          <div class="card"><h3>Controller</h3><p><code>index()</code> 用 <code>Product::all()</code>；<code>show($id)</code> 用 <code>findOrFail($id)</code>，再组装 <code>$viewData</code>。</p></div>
+          <div class="card"><h3>View</h3><p><code>@extends</code> 布局、<code>@foreach</code> 遍历卡片、<code>asset()</code> 和 <code>route()</code> 生成 URL。</p></div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-label"><span>app/Models/Product.php · 片段</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="kw">class</span> Product <span class="kw">extends</span> Model
+{
+    <span class="kw">public function</span> <span class="fn">getId</span>() { <span class="kw">return</span> $this-&gt;attributes[<span class="str">'id'</span>]; }
+    <span class="kw">public function</span> <span class="fn">getName</span>() { <span class="kw">return</span> $this-&gt;attributes[<span class="str">'name'</span>]; }
+    <span class="kw">public function</span> <span class="fn">setName</span>($name) { $this-&gt;attributes[<span class="str">'name'</span>] = $name; }
+    <span class="cm">// description / image / price / timestamps 同理</span>
+}</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-label"><span>app/Http/Controllers/ProductController.php · 片段</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="kw">public function</span> <span class="fn">index</span>(){
+    $viewData[<span class="str">"products"</span>] = Product::<span class="fn">all</span>();
+    <span class="kw">return</span> <span class="fn">view</span>(<span class="str">'product.index'</span>)-&gt;<span class="fn">with</span>(<span class="str">"viewData"</span>, $viewData);
+}
+
+<span class="kw">public function</span> <span class="fn">show</span>($id){
+    $product = Product::<span class="fn">findOrFail</span>($id);
+    $viewData[<span class="str">"product"</span>] = $product;
+    <span class="kw">return</span> <span class="fn">view</span>(<span class="str">'product.show'</span>)-&gt;<span class="fn">with</span>(<span class="str">"viewData"</span>, $viewData);
+}</code></pre>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-label"><span>resources/views/product/index.blade.php · 片段</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="dir">@foreach</span> ($viewData[<span class="str">"products"</span>] <span class="kw">as</span> $product)
+  &lt;img src=<span class="str">"{{ asset('/img/'.$product-&gt;getImage()) }}"</span>&gt;
+  &lt;a href=<span class="str">"{{ route('product.show', ['id'=&gt;$product-&gt;getId()]) }}"</span>&gt;{{ $product-&gt;getName() }}&lt;/a&gt;
+<span class="dir">@endforeach</span></code></pre>
+        </div>
+
+        <div class="callout info"><strong>为什么图片路径还是 /img/</strong>此时仍是第 5 步，Storage 改造属于 PDF 后续 Admin 章节。成品 <code>week11_demo</code> 用 <code>asset('/img/'.…)</code>，和 starter_2 完全一致。</div>
+      </div>
+      <div class="foot"><a href="step-04.html">← 上一步</a><span class="mini">Step 5 / 8</span><a href="step-06.html">下一步：手写路由 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 7 步 · 运行验证与成品目录</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="7">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 07 / 08</span>
+        <h1>运行验证与成品目录</h1>
+        <p>启动服务、访问四个 URL，并识别哪些文件是运行后自动生成的</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">代码齐了以后，老师启动 Laravel 内置服务器逐个访问页面。此时 <code>week11_demo</code> 里会多出一些<strong>不是手工复制、也不是手写</strong>的文件——它们是 Blade 编译缓存和日志。</p>
+
+        <h2>1. 老师运行的命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端</span><button class="copy-btn">复制</button></div>
+          <pre><code>php artisan serve</code></pre>
+        </div>
+        <p><span class="badge cmd">老师输入命令</span> 如果拿到的是不含 vendor 的源码包，还需要先 <code>composer install</code>；成品 zip 中 <code>composer.lock</code> 已存在。</p>
+
+        <h2>2. 逐个验证四个 URL</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>URL</th><th>预期结果</th><th>依赖的步骤</th></tr></thead>
+            <tbody>
+              <tr><td><code>http://localhost:8000/</code></td><td>Home 页面</td><td>第 1 步 starter_1</td></tr>
+              <tr><td><code>/about</code></td><td>About 页面</td><td>第 1 步 starter_1</td></tr>
+              <tr><td><code>/products</code></td><td>4 张商品卡片：TV / iPhone / Chromecast / Glasses</td><td>第 3、4、5、6 步</td></tr>
+              <tr><td><code>/products/1</code></td><td>TV 详情页，显示价格 1000 与描述 Best TV</td><td>第 6 步 <code>{id}</code> 路由 + <code>findOrFail</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 成品里“运行生成”的文件</h2>
+        <p><span class="badge gen">运行生成</span> 这些文件在 <code>week11_demo.zip</code> 里能看到，但老师并没有手写或复制它们：</p>
+        <div class="tree"><b>storage/framework/views/</b>*.php      <span class="cm">← Blade 模板编译后的缓存，访问页面才产生</span>
+<b>storage/logs/</b>laravel.log              <span class="cm">← Laravel 运行日志</span>
+<b>bootstrap/cache/</b>packages.php          <span class="cm">← 包发现缓存</span>
+<b>bootstrap/cache/</b>services.php          <span class="cm">← 服务容器缓存</span></div>
+        <div class="callout info"><strong>不要手动复制这些</strong>换电脑部署时删掉它们也能自动重建（前提是可写权限）。它们只是“老师确实运行过 demo”的证据。</div>
+
+        <h2>4. 成品目录来源标注</h2>
+        <div class="tree"><b>onlineStore/</b>  →  <b>week11_demo/</b>
+├── app/Http/Controllers/
+│   ├── Controller.php                 <span class="cm">starter_1</span>
+│   ├── HomeController.php             <span class="cm">starter_1</span>
+│   └── ProductController.php          <span class="cm">starter_2 覆盖</span>
+├── app/Models/
+│   ├── Product.php                    <span class="cm">starter_2 覆盖</span>
+│   └── User.php                       <span class="cm">Laravel 骨架</span>
+├── config/, bootstrap/, tests/        <span class="cm">Laravel 骨架 + starter_1</span>
+├── database/migrations/
+│   ├── 0001_01_01_000000_create_users_table.php    <span class="cm">starter_1</span>
+│   ├── 0001_01_01_000001_create_cache_table.php    <span class="cm">starter_1</span>
+│   ├── 0001_01_01_000002_create_jobs_table.php     <span class="cm">starter_1</span>
+│   └── 2026_12_01_005717_create_products_table.php <span class="cm">命令生成 + 手写</span>
+├── <u>.env</u>                                     <span class="cm">手写 DB 配置</span>
+├── <u>online_store.sql</u>                         <span class="cm">starter_1，第 4 步执行</span>
+├── public/css/app.css                   <span class="cm">starter_1</span>
+├── public/img/
+│   ├── game.png, safe.png, submarine.png          <span class="cm">starter_1</span>
+│   └── chromecast.jpg … tv_monitor.png (8 张)     <span class="cm">starter_2</span>
+├── resources/views/
+│   ├── home/, layouts/footer.blade.php <span class="cm">starter_1</span>
+│   ├── layouts/app.blade.php           <span class="cm">starter_2 覆盖</span>
+│   └── product/                        <span class="cm">starter_2</span>
+├── routes/web.php                       <span class="cm">starter_1 + 手写 products 路由</span>
+└── storage/framework/views/*.php        <span class="cm">运行生成</span></div>
+
+        <div class="callout tip"><strong>一句话总结</strong>成品 = Laravel 骨架 + starter_1 全量复制 + .env/迁移/路由手写 + starter_2 覆盖 + 运行缓存。</div>
+      </div>
+      <div class="foot"><a href="step-06.html">← 上一步</a><span class="mini">Step 7 / 8</span><a href="step-08.html">下一步：总复盘 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

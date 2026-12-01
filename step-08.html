@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 8 步 · 来源总复盘与命令清单</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="8">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 08 / 08</span>
+        <h1>来源总复盘与命令清单</h1>
+        <p>一页带走：命令、文件去向、易错点、验收清单</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead">到这里 <code>week11_demo</code> 已经完整可运行。下面把老师做过的所有事压缩成一张命令表和一张来源表，方便你重做或复习。</p>
+
+        <h2>1. 老师输入过的全部命令</h2>
+        <div class="code-wrap">
+          <div class="code-label"><span>按执行顺序</span><button class="copy-btn">复制</button></div>
+          <pre><code><span class="cm"># 第 1 步：创建项目</span>
+composer create-project laravel/laravel onlineStore
+cd onlineStore
+
+<span class="cm"># 第 2 步：建库（在 mysql 控制台里）</span>
+mysql -u root -p
+DROP DATABASE IF EXISTS online_store;
+CREATE DATABASE online_store;
+
+<span class="cm"># 第 3 步：生成并运行迁移</span>
+php artisan make:migration create_products_table
+php artisan migrate
+
+<span class="cm"># 第 4 步：导入数据（在 mysql 控制台里）</span>
+SOURCE d:\temp\F2026\CSIS3280\starter\online_store.sql
+
+<span class="cm"># 第 5 步：生成模型与控制器</span>
+php artisan make:model Product
+php artisan make:controller ProductController
+
+<span class="cm"># 第 7 步：启动验证</span>
+php artisan serve</code></pre>
+        </div>
+
+        <h2>2. 三类操作对照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>具体动作</th><th>结果文件 / 结果</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge cmd">命令</span></td><td>create-project、make:migration、migrate、make:model、make:controller、serve</td><td>项目骨架、迁移文件、空模型/控制器、运行服务</td></tr>
+              <tr><td><span class="badge copy1">复制 starter_1</span></td><td>解压后全量复制进 onlineStore</td><td>Home/About、footer、初始 CSS、3 张图、online_store.sql、home 路由</td></tr>
+              <tr><td><span class="badge copy2">复制 starter_2</span></td><td>解压后按路径覆盖同名文件</td><td>Product.php、ProductController.php、app.blade.php、product 视图、8 张商品图</td></tr>
+              <tr><td><span class="badge code">手写</span></td><td>改 .env、填迁移 up/down、加两条 product 路由</td><td>DB 连接、products 表、/products 与 /products/{id}</td></tr>
+              <tr><td><span class="badge gen">生成</span></td><td>访问页面后 Laravel 自动写缓存</td><td>storage/framework/views/*.php、laravel.log、bootstrap/cache/*.php</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 最容易出错的 6 个点</h2>
+        <ol>
+          <li><strong>只复制 starter_2 不加路由</strong>：<code>/products</code> 会 404。路由是第 6 步手写的。</li>
+          <li><strong>SQL 文件末尾多写分号</strong>：课件明确要求 <code>SOURCE</code> 导入时语句末尾不要分号。</li>
+          <li><strong>.env 密码不匹配</strong>：成品里是空密码；本机 root 有密码就要改成自己的。</li>
+          <li><strong>迁移时间戳冲突</strong>：换机器重做时若 <code>migrations</code> 表已记录旧时间戳，按 PDF 第 21 页策略重建迁移文件。</li>
+          <li><strong>忘记覆盖 app.blade.php</strong>：starter_2 的布局用 Bootstrap 5.3.3 修复图片排版，不覆盖会样式不一致。</li>
+          <li><strong>误把运行缓存当成源码</strong>：<code>storage/framework/views/*.php</code> 是编译产物，不需要手写。</li>
+        </ol>
+
+        <h2>4. 最终验收清单</h2>
+        <ul>
+          <li><code>php artisan migrate</code> 无报错，数据库有 5 张表。</li>
+          <li><code>SELECT * FROM products</code> 有 4 条初始记录。</li>
+          <li><code>/</code>、<code>/about</code>、<code>/products</code>、<code>/products/1</code> 四个地址都打开正常。</li>
+          <li><code>public/img/</code> 同时有 starter_1 的 3 张图和 starter_2 的 8 张图。</li>
+          <li><code>routes/web.php</code> 里能找到 <code>product.index</code> 与 <code>product.show</code> 两个命名路由。</li>
+          <li>与 <code>week11_demo.zip</code> 对比时，5 个 starter_2 代码文件 SHA-256 完全一致。</li>
+        </ul>
+
+        <div class="callout info"><strong>下一步</strong>如果继续做 PDF 第 20–38 页的 Admin CRUD，就要在这份成品基础上新增 <code>starter_3</code> 的后台文件、<code>storage:link</code>、上传与验证逻辑；那部分不属于当前 <code>week11_demo.zip</code>，需要另建一个目录继续记录。</div>
+      </div>
+      <div class="foot"><a href="step-07.html">← 上一步</a><span class="mini">Step 8 / 8 · 完成</span><a href="index.html">回到总览</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

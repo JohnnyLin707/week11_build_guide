@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 2 步 · 配置 .env 与创建数据库</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-step="2">
+  <div class="app">
+    <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="kicker">STEP 02 / 08</span>
+        <h1>配置 .env 与创建数据库</h1>
+        <p>把默认 SQLite 改成 MySQL，并先手工建库</p>
+      </div>
+      <div class="panel-body">
+        <p class="lead"><code>config/database.php</code> 里写好了各种数据库的连接模板，默认连接是 SQLite。老师没有改这个文件，而是在 <code>.env</code> 里写本机真实参数。</p>
+
+        <h2>1. 老师手写的 .env 片段</h2>
+        <p><span class="badge code">老师手写</span> 成品 <code>week11_demo/.env</code> 中实际配置如下：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>onlineStore/.env</span><button class="copy-btn">复制</button></div>
+          <pre><code>APP_NAME=Laravel
+APP_ENV=local
+APP_DEBUG=true
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=online_store
+DB_USERNAME=root
+DB_PASSWORD=
+
+FILESYSTEM_DISK=local</code></pre>
+        </div>
+        <div class="callout warn"><strong>注意</strong><code>DB_PASSWORD=</code> 后面是空的，这是课件本机 MariaDB 的 root 无密码设置。如果你的机器 root 有密码，必须改成自己的密码，否则 migrate 会报连接错误。</div>
+
+        <h2>2. 老师输入的建库命令</h2>
+        <p><span class="badge cmd">老师输入命令</span> 先进入 MariaDB / MySQL 控制台，再执行：</p>
+        <div class="code-wrap">
+          <div class="code-label"><span>终端 · 进入数据库</span><button class="copy-btn">复制</button></div>
+          <pre><code>mysql -u root -p</code></pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-label"><span>MariaDB / MySQL 控制台</span><button class="copy-btn">复制</button></div>
+          <pre><code>DROP DATABASE IF EXISTS online_store;
+CREATE DATABASE online_store;</code></pre>
+        </div>
+        <p>课件明确提醒：重建数据库会<strong>删除所有数据</strong>。如果之前已有数据，先备份。</p>
+
+        <h2>3. 为什么不用改 config/database.php</h2>
+        <div class="grid cols-2">
+          <div class="card"><h3>config/database.php</h3><p>定义“连接模板”：mysql、mariadb、pgsql、sqlite、sqlsrv。它读取 <code>env('DB_HOST')</code> 等函数。</p></div>
+          <div class="card"><h3>.env</h3><p>提供“本机值”。同一份代码换电脑只改这里，不改 PHP 配置文件。</p></div>
+        </div>
+
+        <div class="callout info"><strong>小排查</strong>如果改完 <code>.env</code> 仍然连到旧库，执行 <code>php artisan config:clear</code> 清掉配置缓存，再重试下一步的 migrate。</div>
+      </div>
+      <div class="foot"><a href="step-01.html">← 上一步</a><span class="mini">Step 2 / 8</span><a href="step-03.html">下一步：编写迁移 →</a></div>
+    </div>
+  </div>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>
